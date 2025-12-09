@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CorkIt - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+</head>
+<body>
+    <script>
+        (function() {
+            function loadTheme() {
+                // Check if browser supports localStorage
+                if (typeof(Storage) !== "undefined") {
+                    const savedTheme = localStorage.getItem('theme');
+                    if (savedTheme === 'dark') {
+                        document.body.classList.add('dark-mode');
+                    }
+                }
+            }
+            loadTheme();
+        })();
+    </script>
+
+    <header>
+        <div class="container-inner">
+            
+            <div class="logo-area">
+                <img src="https://i.pinimg.com/736x/a5/41/b0/a541b058230b72148b835295a0cda0b8.jpg" alt="Lego Spider-Man" class="logo-image" onerror="this.src='https://placehold.co/50x50/E30C1C/FDFDFD?text=C'; this.onerror=null;">
+                <h1 id="site-logo">Project Pitch</h1>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="idea.html">The Idea</a></li>
+                    <li><a href="team.html">The Team</a></li>
+                </ul>
+            </nav>
+
+            <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+
+            <img src="https://pngimg.com/uploads/spider_web/spider_web_PNG61.png" alt="Spider Web" class="spider-web" onerror="this.style.display='none'">
+        </div>
+    </header>
+
+    <div class="container">
+        <main>
+            <div class="background-burst"></div>
+
+            <section id="hero" class="hidden">
+                <h1>CorkIt - Share What Sticks</h1>
+                <p>Yohoo! There's a new way to share notes, moments, and pictures with your friends, right on your home screens :P.</p>
+                <!-- This div creates the animated comic background -->
+                <div class="hero-image-overlay"></div>
+            </section>
+
+            <article class="content-box hidden">
+                <h2>Welcome to the Pitch!</h2>
+                <p>The website outlines the project idea for "CorkIt," a new mobile widget app designed for close friends to share moments, notes, and memories in a simple, safe space.</p>
+                <p>This project is being developed for the final lab activity, demonstrating a full-stack application. Navigate using the links above to learn more about the app's features and the developer.</p>
+                <hr>
+                <section>
+                    <h3>App Concept</h3>
+                    <p>Transform your phone's home screen into a dynamic, shared corkboard. Instead of just photos, "CorkIt" allows you and your friends to pin quick notes and images, creating a living collage of your friendship.</p>
+                </section>
+            </article>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 by Denise Audrey E. Valdez - CCC181</p>
+        </footer>
+    </div>
+
+    <script src="js/main.js" defer></script>
+</body>
+</html>

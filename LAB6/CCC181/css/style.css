@@ -1,0 +1,662 @@
+@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Inter:wght@300;400;700&display=swap');
+
+:root {
+    --primary-color: #E30C1C; /* Queens Crimson (Main accent, like links, hero) */
+    --secondary-color: #FDFDFD; /* Webline White (Background for main content, cards) */
+    --background-color: #E30C1C; /* Queens Crimson (Overall page background - makes everything pop) */
+    --text-color: #202020; /* Grey of the Multiverse (Main body text) */
+    --light-text-color: #FDFDFD; /* Webline White (Text on dark backgrounds) */
+    --dark-grey: #202020; /* Grey of the Multiverse */
+    --border-color: #A03D3D; /* Alley Brick (Subtle borders, dividers) */
+    --responsibility-blue: #0A2D69; /* Responsibility Blue (Could be used for specific elements if needed) */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+    background-color: var(--primary-color); /* CHANGED: Was --secondary-color (white) */
+
+    /* Halftone dot background effect */
+    background-image: radial-gradient(var(--secondary-color) 0.5px, transparent 0.5px); /* CHANGED: Dots are white on red */
+    background-size: 10px 10px;
+    background-position: -5px -5px;
+
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+    background-color: var(--secondary-color);
+    border: 5px solid var(--dark-grey);
+    border-radius: 10px;
+    box-shadow: 0 0 0 5px var(--secondary-color), 0 0 0 10px var(--dark-grey);
+    position: relative; /* For background burst */
+    overflow: hidden; /* Contain burst */
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* --- Header & Navigation --- */
+header {
+    background-color: #fff;
+    padding: 1.5rem 0;
+    border-bottom: 5px solid var(--dark-grey);
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.container-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; 
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    position: relative; 
+    z-index: 2;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.logo-area:hover {
+    transform: scale(1.05);
+}
+
+.logo-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 3px solid var(--primary-color);
+    object-fit: cover;
+}
+
+#site-logo {
+    font-family: 'Luckiest Guy', cursive;
+    margin: 0;
+    font-size: 2.2rem;
+    color: var(--dark-grey);
+    text-shadow: 2px 2px 0 var(--primary-color);
+    transition: color 0.3s ease;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--dark-grey);
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+    display: block;
+}
+
+/* ADDED: Pin emoji for nav links */
+nav ul li a::before {
+    content: '📍';
+    display: inline-block;
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+}
+
+nav ul li a:hover::before {
+    transform: rotate(-15deg) scale(1.2);
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+    background-color: rgba(0, 0, 0, 0.05);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+nav ul li a.active {
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    border-color: var(--dark-grey);
+}
+
+.spider-web {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 120px;
+    height: auto;
+    opacity: 0.2;
+    z-index: 1;
+    pointer-events: none;
+    transform: rotate(15deg);
+}
+
+
+main {
+    padding: 2rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+
+.background-burst {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    z-index: 0;
+    animation: burst 1.5s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes burst {
+    from {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.5;
+    }
+    to {
+        transform: translate(-50%, -50%) scale(200);
+        opacity: 0;
+    }
+}
+
+
+#hero {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden; /* Contain the overlay */
+    background-image: url('https://i.pinimg.com/736x/97/15/4b/97154b01fcb0bf6c7ee6c03f5c0c26db.jpg'); 
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat; 
+    color: var(--dark-grey);
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7);
+    border: 3px solid var(--border-color);
+}
+
+.hero-image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(135deg, rgba(227, 12, 28, 0.2) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(227, 12, 28, 0.2) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(227, 12, 28, 0.2) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(227, 12, 28, 0.2) 25%, transparent 25%);
+    background-position: 10px 0, 10px 0, 0 0, 0 0;
+    background-size: 20px 20px;
+    background-repeat: repeat;
+    opacity: 0.6;
+    animation: comic-bg 0.5s linear infinite;
+    z-index: 0;
+    transition: opacity 0.3s ease;
+}
+
+@keyframes comic-bg {
+    0% { background-position: 10px 0, 10px 0, 0 0, 0 0; }
+    100% { background-position: 30px 0, 30px 0, 20px 0, 20px 0; }
+}
+
+#hero h1, #hero p {
+    position: relative;
+    z-index: 1; 
+}
+
+#hero h1 {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    text-shadow: 3px 3px 0 var(--dark-grey), 5px 5px 0 rgba(255, 255, 255, 0.7);
+    margin: 0 0 1rem 0;
+}
+
+#hero p {
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.content-box {
+    background-color: var(--secondary-color);
+    padding: 2rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    position: relative; /* For heading placement */
+    z-index: 1; /* Above background burst */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.content-box h2, .content-box h3 {
+    font-family: 'Luckiest Guy', cursive;
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    font-size: 2.2rem;
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    border-radius: 5px;
+    border: 3px solid var(--dark-grey);
+    text-shadow: 2px 2px 0 var(--dark-grey);
+    
+    position: relative;
+    margin-top: -4rem; /* Pull up over the top edge */
+    margin-left: -3rem; /* Pull to the left */
+    transform: rotate(-4deg);
+    transition: all 0.3s ease;
+}
+
+.content-box h2:hover, .content-box h3:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.content-box h3 {
+    font-size: 1.8rem;
+    background-color: var(--responsibility-blue);
+    margin-top: 1rem;
+    margin-left: -2.5rem;
+    transform: rotate(2deg);
+}
+
+.content-box h3:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+
+.content-box section {
+    padding-top: 1rem; /* Space below the heading */
+    margin-top: 2rem;
+}
+
+.content-box h4 {
+    font-family: 'Luckiest Guy', cursive;
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.content-box p, .content-box li {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.content-box ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.content-box li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+
+.content-box li::before {
+    content: '💥';
+    position: absolute;
+    left: 0;
+    top: 2px; 
+    font-size: 1.1rem; 
+}
+
+
+hr {
+    border: 0;
+    height: 5px;
+    background-color: var(--dark-grey);
+    border-radius: 5px;
+    margin: 2rem 0;
+    /* Dotted line comic effect */
+    background-image: linear-gradient(to right, var(--dark-grey) 60%, transparent 40%);
+    background-size: 15px 5px;
+    background-repeat: repeat-x;
+    transition: background-image 0.3s ease;
+}
+
+
+.developer-profile {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease-in-out;
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid var(--responsibility-blue);
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-info h3 {
+    margin: 0;
+    margin-left: 0; 
+    transform: rotate(1deg);
+}
+
+.developer-profile.profile-hovered {
+    background-color: rgba(10, 45, 105, 0.05);
+}
+
+.developer-profile.profile-hovered .profile-pic {
+    transform: scale(1.05) rotate(5deg);
+    border-color: var(--primary-color);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.developer-profile.profile-hovered .profile-info h3 {
+    transform: rotate(0deg) scale(1.02);
+}
+
+
+footer {
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 2rem;
+    background-color: #fff;
+    color: var(--dark-grey);
+    border-top: 5px solid var(--dark-grey);
+    font-weight: bold;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+
+.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.pow-effect {
+    position: absolute;
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-shadow: 
+        -2px -2px 0 var(--dark-grey),  
+         2px -2px 0 var(--dark-grey),
+        -2px  2px 0 var(--dark-grey),
+         2px  2px 0 var(--dark-grey),
+         3px 3px 0 var(--light-text-color);
+    z-index: 9999;
+    pointer-events: none;
+    user-select: none;
+    transform: translate(-50%, -50%) scale(0) rotate(0deg);
+    opacity: 0;
+    animation: pow-animation 0.5s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes pow-animation {
+    0% {
+        transform: translate(-50%, -50%) scale(0) rotate(-15deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2) rotate(10deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.5) rotate(0deg);
+        opacity: 0;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .container {
+        margin: 1rem auto;
+        border-width: 3px;
+        box-shadow: 0 0 0 3px var(--secondary-color), 0 0 0 6px var(--dark-grey);
+    }
+
+    .container-inner {
+        flex-direction: column; /* Stack header items */
+        gap: 15px;
+    }
+
+    .logo-area {
+        order: 1; /* Logo first */
+    }
+
+    nav {
+        order: 2; /* Nav second */
+    }
+
+    nav ul {
+        flex-wrap: wrap; /* Wrap nav links if needed */
+        justify-content: center;
+        gap: 5px;
+    }
+
+    nav ul li {
+        flex-grow: 1; /* Allow links to grow and fill space */
+        width: 100%;
+    }
+
+    nav ul li a {
+        display: block; /* Make links fill their space */
+        text-align: center; /* Center text in links */
+        padding: 10px;
+    }
+
+    #hero {
+        padding: 2rem 1rem;
+    }
+
+    #hero h1 {
+        font-size: 2.2rem;
+    }
+
+    #hero p {
+        font-size: 1rem;
+    }
+
+    .content-box {
+        padding: 1.5rem 1rem;
+    }
+
+    .content-box h2, .content-box h3 {
+        font-size: 1.8rem;
+        margin-top: -3rem;
+        margin-left: -2.5rem;
+    }
+    .content-box section {
+        padding-top: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .developer-profile {
+        flex-direction: column; /* Stack on mobile */
+        align-items: center; /* Center items */
+    }
+
+    .profile-pic {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 1rem;
+    }
+
+    .profile-info {
+        text-align: center;
+    }
+    .profile-info h3 {
+        margin-left: 0;
+        transform: rotate(0deg);
+        margin-top: 0;
+    }
+    .profile-info ul {
+        padding-left: 0;
+        list-style-position: inside;
+        text-align: left;
+    }
+    .profile-info li {
+        padding-left: 2rem; /* Keep space for pin */
+    }
+}
+
+#theme-toggle {
+    background-color: var(--dark-grey);
+    color: var(--secondary-color);
+    border: 2px solid var(--secondary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: 15px; /* Add some space from the nav */
+    z-index: 10; /* Ensure it's clickable */
+}
+
+#theme-toggle:hover {
+    background-color: var(--primary-color);
+    border-color: var(--dark-grey);
+    transform: scale(1.1) rotate(15deg);
+}
+
+body.dark-mode {
+    background-color: var(--dark-grey);
+    color: var(--secondary-color);
+    background-image: radial-gradient(var(--secondary-color) 0.5px, transparent 0.5px);
+}
+
+body.dark-mode .container {
+    background-color: #2c2c2c; 
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 5px #2c2c2c, 0 0 0 10px var(--primary-color);
+}
+
+body.dark-mode header {
+    background-color: #1a1a1a;
+    color: var(--secondary-color);
+    border-color: var(--primary-color);
+}
+
+body.dark-mode #site-logo {
+    color: var(--secondary-color);
+    text-shadow: 2px 2px 0 var(--primary-color);
+}
+
+body.dark-mode nav ul li a {
+    color: var(--secondary-color);
+}
+
+body.dark-mode nav ul li a:hover,
+body.dark-mode nav ul li a:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--primary-color);
+}
+
+body.dark-mode nav ul li a.active {
+    background-color: var(--responsibility-blue);
+    color: var(--light-text-color);
+    border-color: var(--primary-color);
+}
+
+body.dark-mode a {
+    color: var(--primary-color);
+}
+
+body.dark-mode #hero {
+    background-image: url('https://i.pinimg.com/736x/97/15/4b/97154b01fcb0bf6c7ee6c03f5c0c26db.jpg'); /* CHANGED: Replaced corkboard with new image */
+    background-size: cover; /* Ensure image covers the area */
+    background-position: center; /* Center the image */
+    background-repeat: no-repeat; /* Prevent tiling */
+    color: var(--light-text-color);
+    text-shadow: 2px 2px 4px var(--dark-grey);
+    border-color: var(--primary-color);
+}
+
+body.dark-mode .hero-image-overlay {
+    opacity: 0.4; 
+}
+
+body.dark-mode .content-box {
+    background-color: #2c2c2c;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .content-box h2, 
+body.dark-mode .content-box h3 {
+    background-color: var(--responsibility-blue);
+    color: var(--light-text-color);
+    text-shadow: 2px 2px 0 var(--dark-grey);
+    border-color: var(--dark-grey);
+}
+
+body.dark-mode .content-box h4 {
+    color: var(--responsibility-blue);
+}
+
+body.dark-mode hr {
+    background-image: linear-gradient(to right, var(--border-color) 60%, transparent 40%);
+}
+
+body.dark-mode .content-box li::before {
+    border-color: var(--primary-color);
+    box-shadow: 2px 2px 0 var(--primary-color);
+}
+
+body.dark-mode footer {
+    background-color: #1a1a1a;
+    color: var(--light-text-color);
+    border-top: 5px solid var(--primary-color);
+}
+
+@media (max-width: 768px) {
+    #theme-toggle {
+        order: 3; 
+        margin-top: 10px;
+        margin-left: 0; 
+    }
+
+    body.dark-mode .container {
+        border-width: 3px;
+        box-shadow: 0 0 0 3px #2c2c2c, 0 0 0 6px var(--primary-color);
+    }
+}

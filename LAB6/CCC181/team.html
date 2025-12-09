@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CorkIt - The Team</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+</head>
+<body>
+
+    <script>
+        (function() {
+            function loadTheme() {
+                if (typeof(Storage) !== "undefined") {
+                    const savedTheme = localStorage.getItem('theme');
+                    if (savedTheme === 'dark') {
+                        document.body.classList.add('dark-mode');
+                    }
+                }
+            }
+            loadTheme();
+        })();
+    </script>
+
+    <header>
+        <div class="container-inner">
+            
+            <div class="logo-area">
+                <img src="https://i.pinimg.com/736x/a5/41/b0/a541b058230b72148b835295a0cda0b8.jpg" alt="Lego Spider-Man" class="logo-image" onerror="this.src='https://placehold.co/50x50/E30C1C/FDFDFD?text=C'; this.onerror=null;">
+                <h1 id="site-logo">Project Pitch</h1>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="idea.html">The Idea</a></li>
+                    <li><a href="team.html" class="active">The Team</a></li>
+                </ul>
+            </nav>
+
+            <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+
+            <img src="https://pngimg.com/uploads/spider_web/spider_web_PNG61.png" alt="Spider Web" class="spider-web" onerror="this.style.display='none'">
+        </div>
+    </header>
+
+    <div class="container">
+        <main>
+ 
+            <div class="background-burst"></div>
+            
+            <article class="content-box hidden">
+                <h2>About the Developer</h2>
+                <p>This project is being created by a solo developer (Me :P) for the CCC181 final project.</p>
+                <hr>
+
+                <section class="developer-profile">
+                    <img src="img/me.jfif" alt="Denise Audrey E. Valdez" class="profile-pic" onerror="this.src='https://placehold.co/150x150/0A2D69/FDFDFD?text=DV'; this.onerror=null;">
+                    
+                    <div class="profile-info">
+                        <h3>Hello I'm Denise Audrey E. Valdez :D</h3>
+                        <p>I am a student in CCC181. My goal with this project is to build a complete full-stack application, handling the front-end (mobile app), back-end (server logic), and database (to store the notes and images).</p>
+                        <h4>Primary Responsibilities:</h4>
+                        <ul>
+                            <li>Front-End Development</li>
+                            <li>Back-End Development</li>
+                            <li>Database Management</li>
+                            <li>://</li>
+                        </ul>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 by Denise Audrey E. Valdez - CCC181</p>
+        </footer>
+    </div>
+    <script src="js/main.js" defer></script>
+</body>
+</html>

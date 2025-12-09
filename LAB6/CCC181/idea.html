@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CorkIt - The Idea</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+</head>
+<body>
+    <script>
+        (function() {
+            function loadTheme() {
+                // Check if browser supports localStorage
+                if (typeof(Storage) !== "undefined") {
+                    const savedTheme = localStorage.getItem('theme');
+                    if (savedTheme === 'dark') {
+                        document.body.classList.add('dark-mode');
+                    }
+                }
+            }
+            loadTheme();
+        })();
+    </script>
+
+    <header>
+        <div class="container-inner">
+            
+            <div class="logo-area">
+                <img src="https://i.pinimg.com/736x/a5/41/b0/a541b058230b72148b835295a0cda0b8.jpg" alt="Lego Spider-Man" class="logo-image" onerror="this.src='https://placehold.co/50x50/E30C1C/FDFDFD?text=C'; this.onerror=null;">
+                <h1 id="site-logo">Project Pitch</h1>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="idea.html" class="active">The Idea</a></li>
+                    <li><a href="team.html">The Team</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+
+            <img src="https://pngimg.com/uploads/spider_web/spider_web_PNG61.png" alt="Spider Web" class="spider-web" onerror="this.style.display='none'">
+        </div>
+    </header>
+
+    <div class="container">
+        <main>
+            <!-- Background Burst Effect -->
+            <div class="background-burst"></div>
+            <article class="content-box hidden">
+                <h2>The Project Idea</h2>
+                <p>This page details the core concept for the "CorkIt" widget application.</p>
+                <hr>
+                
+                <section>
+                    <h3>The Problem Statement</h3>
+                    <p>Bwelo! Friends want to cherish the memorable moments in their lives and bring laughter to one another, even during tough times. While widget photo apps address part of the issue, they don't fully solve it. People communicate not only through pictures but also by sharing quick "how r u my good sis?" notes, inside jokes, and reminders. Currently, there isn't a simple, unified space that allows friends to share both visual moments and text-based notes right on their home screens.</p>
+                </section>
+                <hr>
+                
+                <section>
+                    <h3>The Solution: "CorkIt"</h3>
+                    <p>CorkIt is a mobile application that provides a shared widget, acting as a virtual corkboard for close friends. Users can instantly share notes and images directly to their friends' home screens, creating a constant, passive, and personal connection.</p>
+                </section>
+                <hr>
+
+                <section>
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li><strong>Home Screen Widget:</strong> A live, shared space right on your home screen.</li>
+                        <li><strong>Mixed Media Support:</strong> Pin text notes, hand-drawn doodles, and photos all to the same board.</li>
+                        <li><strong>Private Groups:</strong> Share your board only with your closest friends or a partner.</li>
+                        <li><strong>Quick Capture:</strong> Easily add notes or photos without opening the main app.</li>
+                        <li><strong>Customizable Pins:</strong> Different pin colors, note styles, and the ability to add icons to pins.</li>
+                    </ul>
+                </section>
+            </article>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 by Denise Audrey E. Valdez - CCC181</p>
+        </footer>
+    </div>
+    <script src="js/main.js" defer></script>
+</body>
+</html>
